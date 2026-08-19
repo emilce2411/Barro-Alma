@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barro & Alma — Catálogo de Cerámica Artesanal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,500;1,9..144,600&family=Work+Sans:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF6EE;
+    --paper:#FFFDF8;
+    --ink:#2B2420;
+    --ink-soft:#6b6157;
+    --cobalt:#1B3A6B;
+    --cobalt-soft:#E7EDF3;
+    --clay:#A8442F;
+    --mustard:#D9A441;
+    --sage:#3E7C74;
+    --blush:#D98A9A;
+    --line:#E4DCCB;
+    --radius:22px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--ink);
+    font-family:'Work Sans', sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+
+  body::before{
+    content:"";
+    position:fixed; inset:0;
+    pointer-events:none;
+    opacity:.5;
+    background-image:
+      radial-gradient(rgba(43,36,32,.035) 1px, transparent 1px),
+      radial-gradient(rgba(43,36,32,.025) 1px, transparent 1px);
+    background-size: 3px 3px, 7px 7px;
+    background-position: 0 0, 2px 3px;
+    z-index:0;
+  }
+
+  a{color:inherit;}
+
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+
+  header.hero{
+    padding:64px 0 40px;
+    text-align:center;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'Caveat', cursive;
+    font-size:1.5rem;
+    color:var(--clay);
+    display:inline-block;
+    transform:rotate(-2deg);
+    margin-bottom:6px;
+  }
+  .brand{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(2.8rem, 7vw, 5.2rem);
+    line-height:1;
+    margin:0;
+    letter-spacing:-0.01em;
+    color:var(--cobalt);
+  }
+  .brand .amp{color:var(--clay); font-weight:600;}
+  .tagline{
+    max-width:520px;
+    margin:18px auto 0;
+    font-size:1.05rem;
+    color:var(--ink-soft);
+    line-height:1.6;
+  }
+  .hero-note{
+    margin-top:22px;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-size:.85rem;
+    color:var(--ink-soft);
+    background:var(--paper);
+    border:1px solid var(--line);
+    padding:8px 16px;
+    border-radius:999px;
+  }
+  .hero-note svg{width:16px;height:16px;fill:var(--sage);}
+
+  .rim-divider{
+    width:100%;
+    height:26px;
+    display:block;
+    color:var(--cobalt);
+  }
+
+  nav.filters{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:10px;
+    padding:34px 0 8px;
+  }
+  .chip{
+    font-family:'Work Sans', sans-serif;
+    font-size:.88rem;
+    font-weight:600;
+    letter-spacing:.01em;
+    padding:9px 20px;
+    border-radius:999px;
+    border:1.5px solid var(--line);
+    background:var(--paper);
+    color:var(--ink);
+    cursor:pointer;
+    transition:all .18s ease;
+  }
+  .chip:hover{border-color:var(--cobalt);}
+  .chip.active{
+    background:var(--cobalt);
+    border-color:var(--cobalt);
+    color:#fff;
+  }
+
+  main{padding:20px 0 40px;}
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(270px, 1fr));
+    gap:30px;
+    padding-top:24px;
+  }
+
+  .card{
+    background:var(--paper);
+    border-radius:var(--radius);
+    overflow:hidden;
+    border:1px solid var(--line);
+    display:flex;
+    flex-direction:column;
+    opacity:0;
+    transform:translateY(14px);
+    animation:rise .55s ease forwards;
+    animation-delay:calc(var(--stagger, 0) * 0.06s);
+    transition:transform .25s ease, box-shadow .25s ease;
+  }
+  @keyframes rise{ to{opacity:1; transform:translateY(0);} }
+  .card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 18px 34px -18px rgba(43,36,32,.28);
+  }
+
+  .card-photo-wrap{position:relative; line-height:0;}
+  .card-photo{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+  }
+  .rim{
+    position:absolute;
+    left:0; right:0; bottom:-1px;
+    width:100%; height:16px;
+    fill:var(--paper);
+  }
+
+  /* Floating "+" Button on Card Photo */
+  .btn-plus{
+    position:absolute;
+    top:14px;
+    right:14px;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:var(--paper);
+    border:1.5px solid var(--line);
+    color:var(--cobalt);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    box-shadow:0 4px 12px rgba(43,36,32,0.15);
+    transition:all .2s ease;
+    z-index:2;
+  }
+  .btn-plus:hover{
+    background:var(--cobalt);
+    color:#fff;
+    border-color:var(--cobalt);
+    transform:scale(1.1);
+  }
+  .btn-plus svg{
+    width:18px;
+    height:18px;
+    fill:currentColor;
+  }
+
+  .card-body{padding:20px 22px 22px; display:flex; flex-direction:column; gap:8px; flex:1;}
+  .card-eyebrow{
+    font-family:'Caveat', cursive;
+    font-size:1.15rem;
+    color:var(--sage);
+    margin:0;
+    font-weight:600;
+  }
+  .card-name{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.28rem;
+    margin:0;
+    line-height:1.2;
+    color:var(--ink);
+  }
+  .card-desc{
+    font-size:.92rem;
+    line-height:1.55;
+    color:var(--ink-soft);
+    margin:0 0 6px;
+    flex:1;
+    display:-webkit-box;
+    -webkit-line-clamp:3;
+    -webkit-box-orient:vertical;
+    overflow:hidden;
+  }
+  .card-footer{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-top:6px;
+    flex-wrap:wrap;
+  }
+  .card-price{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.15rem;
+    color:var(--clay);
+    background:linear-gradient(180deg, transparent 62%, rgba(168,68,47,.16) 62%);
+    padding:0 2px;
+  }
+  
+  .btn-group-card{
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+
+  .btn-more{
+    display:inline-flex;
+    align-items:center;
+    gap:5px;
+    background:var(--cobalt-soft);
+    color:var(--cobalt);
+    font-family:'Work Sans', sans-serif;
+    font-size:.85rem;
+    font-weight:600;
+    padding:9px 15px;
+    border-radius:999px;
+    border:1px solid rgba(27, 58, 107, 0.2);
+    cursor:pointer;
+    transition:all .18s ease;
+    white-space:nowrap;
+  }
+  .btn-more:hover{
+    background:var(--cobalt);
+    color:#fff;
+    border-color:var(--cobalt);
+    transform:translateY(-1px);
+  }
+
+  .wa-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:7px;
+    background:var(--sage);
+    color:#fff;
+    text-decoration:none;
+    font-size:.85rem;
+    font-weight:600;
+    padding:10px 16px;
+    border-radius:999px;
+    transition:background .18s ease, transform .18s ease;
+    white-space:nowrap;
+    border:none;
+    cursor:pointer;
+  }
+  .wa-btn:hover{background:#2f625b; transform:translateY(-1px);}
+  .wa-icon{width:16px; height:16px; fill:#fff; flex:none;}
+
+  .modal-backdrop{
+    position:fixed;
+    inset:0;
+    background:rgba(43, 36, 32, 0.65);
+    backdrop-filter:blur(4px);
+    z-index:999;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .3s ease;
+  }
+  .modal-backdrop.open{
+    opacity:1;
+    pointer-events:auto;
+  }
+  .modal-content{
+    background:var(--paper);
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    max-width:820px;
+    width:100%;
+    max-height:90vh;
+    overflow-y:auto;
+    position:relative;
+    box-shadow:0 24px 48px rgba(0,0,0,0.25);
+    transform:scale(0.95) translateY(10px);
+    transition:transform .3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display:grid;
+    grid-template-columns:1fr 1fr;
+  }
+  .modal-backdrop.open .modal-content{
+    transform:scale(1) translateY(0);
+  }
+  .modal-close{
+    position:absolute;
+    top:16px; right:16px;
+    width:36px; height:36px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:var(--paper);
+    color:var(--ink);
+    font-size:1.2rem;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    z-index:10;
+    transition:all .2s ease;
+  }
+  .modal-close:hover{
+    background:var(--clay);
+    color:#fff;
+    border-color:var(--clay);
+  }
+
+  .carousel-wrap{
+    position:relative;
+    background:#f0eae1;
+    border-top-left-radius:var(--radius);
+    border-bottom-left-radius:var(--radius);
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    min-height:300px;
+  }
+  .carousel-slide{
+    width:100%;
+    height:100%;
+    min-height:320px;
+    object-fit:cover;
+    display:none;
+  }
+  .carousel-slide.active{
+    display:block;
+  }
+  .carousel-nav{
+    position:absolute;
+    inset:0;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0 12px;
+    pointer-events:none;
+  }
+  .carousel-btn{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.85);
+    border:1px solid var(--line);
+    color:var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    cursor:pointer;
+    pointer-events:auto;
+    transition:all .2s ease;
+  }
+  .carousel-btn:hover{
+    background:var(--cobalt);
+    color:#fff;
+  }
+  .carousel-dots{
+    position:absolute;
+    bottom:14px;
+    left:0; right:0;
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    z-index:5;
+  }
+  .carousel-dot{
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.6);
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .carousel-dot.active{
+    background:var(--cobalt);
+    width:20px;
+    border-radius:10px;
+  }
+
+  .modal-body{
+    padding:32px 28px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    justify-content:center;
+  }
+  .modal-body .card-eyebrow{ font-size:1.3rem; }
+  .modal-body .card-name{ font-size:1.75rem; }
+  .modal-body .card-desc{ 
+    font-size:0.98rem; 
+    line-height:1.6; 
+    display:block; 
+    overflow:visible; 
+  }
+  .modal-body .card-price{
+    font-size:1.5rem;
+    margin-top:8px;
+    margin-bottom:8px;
+  }
+
+  .missing-note{
+    text-align:center;
+    margin-top:40px;
+    font-size:.95rem;
+    color:var(--ink-soft);
+    background:var(--paper);
+    padding:16px 24px;
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+  }
+
+  footer{
+    margin-top:50px;
+    padding:46px 0 60px;
+    text-align:center;
+    border-top:1px solid var(--line);
+  }
+  footer .brand-small{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:1.6rem;
+    color:var(--cobalt);
+    margin:0 0 8px;
+  }
+  footer p{color:var(--ink-soft); font-size:.9rem; max-width:420px; margin:0 auto 20px; line-height:1.6;}
+  .footer-wa{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--clay);
+    color:#fff;
+    text-decoration:none;
+    font-weight:600;
+    font-size:.92rem;
+    padding:12px 24px;
+    border-radius:999px;
+  }
+  .footer-wa svg{width:17px;height:17px;fill:#fff;}
+
+  @media (max-width:680px){
+    .modal-content{
+      grid-template-columns:1fr;
+      max-height:85vh;
+    }
+    .carousel-wrap{
+      border-top-right-radius:var(--radius);
+      border-bottom-left-radius:0;
+      max-height:260px;
+    }
+    .carousel-slide{
+      min-height:260px;
+    }
+    .modal-body{ padding:20px; }
+  }
+
+  @media (max-width:560px){
+    header.hero{padding:44px 0 30px;}
+    .grid{grid-template-columns:1fr;}
+    .card-photo{height:230px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .card{animation:none; opacity:1; transform:none;}
+    .card:hover{transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <span class="eyebrow">hecho a mano, pieza por pieza</span>
+    <h1 class="brand">Barro <span class="amp">&amp;</span> Alma</h1>
+    <p class="tagline">Cerámica artesanal torneada y pintada a mano. Cada pieza es única — pequeñas variaciones de color y forma son parte de su carácter, no un defecto.</p>
+    <span class="hero-note">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg>
+      Elegí una pieza y comprá directo por WhatsApp
+    </span>
+  </div>
+  <svg class="rim-divider" viewBox="0 0 1200 26" preserveAspectRatio="none">
+    <path fill="currentColor" opacity="0.12" d="M0,13 Q25,0 50,13 T100,13 T150,13 T200,13 T250,13 T300,13 T350,13 T400,13 T450,13 T500,13 T550,13 T600,13 T650,13 T700,13 T750,13 T800,13 T850,13 T900,13 T950,13 T1000,13 T1050,13 T1100,13 T1150,13 T1200,13 V26 H0 Z"/>
+  </svg>
+</header>
+
+<!--<nav class="filters" id="filters">
+  <button class="chip active" data-filter="all">Todo el catálogo</button>
+  <button class="chip" data-filter="mesa">Mesa y Cocina</button>
+  <button class="chip" data-filter="infantil">Línea Infantil</button>
+  <button class="chip" data-filter="macetas">Macetas y Jardín</button>
+</nav>-->
+
+<main class="wrap">
+  <div class="grid" id="grid">
+    <!-- Los productos se renderizan dinámicamente desde el objeto PRODUCTS en JS -->
+  </div>
+
+  <div class="missing-note wrap">
+    ¿No encontrás la pieza que buscás? Consultanos por diseños personalizados o piezas a pedido por WhatsApp.
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="brand-small">Barro &amp; Alma</p>
+    <p>Piezas únicas de cerámica artesanal. Hechas a mano con dedicación y paciencia.</p>
+    <a class="footer-wa" id="footerWaBtn" href="#" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.6 6.3A8.9 8.9 0 0 0 12.05 3.9 8.98 8.98 0 0 0 3.1 12.9c0 1.58.41 3.12 1.2 4.48L3 21.1l3.83-1.27a8.94 8.94 0 0 0 5.22 1.65h0a8.98 8.98 0 0 0 8.95-9c0-2.4-.94-4.66-2.4-6.18ZM12.05 19.9a7.6 7.6 0 0 1-3.9-1.07l-.28-.17-2.32.77.76-2.26-.18-.29a7.6 7.6 0 0 1-1.17-4.02 7.62 7.62 0 0 1 7.6-7.62c2.03 0 3.94.79 5.38 2.23a7.55 7.55 0 0 1 2.23 5.38 7.62 7.62 0 0 1-7.61 7.65Zm4.17-5.7c-.23-.11-1.34-.66-1.55-.73-.21-.08-.36-.11-.51.11-.15.23-.58.73-.71.88-.13.15-.26.17-.49.06-.23-.11-.96-.35-1.83-1.12-.68-.6-1.13-1.35-1.27-1.58-.13-.23-.01-.35.1-.46.1-.1.23-.26.35-.39.11-.13.15-.23.23-.38.08-.15.04-.29-.02-.4-.06-.11-.51-1.23-.7-1.68-.18-.44-.37-.38-.51-.39-.13-.01-.28-.01-.43-.01-.15 0-.4.06-.6.29-.21.23-.79.77-.79 1.87 0 1.1.81 2.17.92 2.32.11.15 1.59 2.43 3.86 3.41.54.23.96.37 1.29.48.54.17 1.03.15 1.42.09.43-.06 1.34-.55 1.53-1.08.19-.53.19-.98.13-1.08-.06-.1-.21-.15-.44-.26Z"/></svg>
+      Enviar mensaje por WhatsApp
+    </a>
+  </div>
+</footer>
+
+<div class="modal-backdrop" id="productModal" aria-hidden="true">
+  <div class="modal-content" role="dialog" aria-modal="true">
+    <button class="modal-close" id="modalCloseBtn" aria-label="Cerrar modal">&times;</button>
+    
+    <div class="carousel-wrap">
+      <div id="modalSlides"></div>
+      <div class="carousel-nav" id="carouselNav" style="display:none;">
+        <button class="carousel-btn" id="prevSlide" aria-label="Anterior">&#10094;</button>
+        <button class="carousel-btn" id="nextSlide" aria-label="Siguiente">&#10095;</button>
+      </div>
+      <div class="carousel-dots" id="carouselDots"></div>
+    </div>
+
+    <div class="modal-body">
+      <p class="card-eyebrow" id="modalCategory"></p>
+      <h2 class="card-name" id="modalTitle"></h2>
+      <p class="card-desc" id="modalDesc"></p>
+      <div class="card-price" id="modalPrice"></div>
+      <div>
+        <a class="wa-btn" id="modalWaBtn" href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" class="wa-icon" aria-hidden="true"><path d="M17.6 6.3A8.9 8.9 0 0 0 12.05 3.9 8.98 8.98 0 0 0 3.1 12.9c0 1.58.41 3.12 1.2 4.48L3 21.1l3.83-1.27a8.94 8.94 0 0 0 5.22 1.65h0a8.98 8.98 0 0 0 8.95-9c0-2.4-.94-4.66-2.4-6.18ZM12.05 19.9a7.6 7.6 0 0 1-3.9-1.07l-.28-.17-2.32.77.76-2.26-.18-.29a7.6 7.6 0 0 1-1.17-4.02 7.62 7.62 0 0 1 7.6-7.62c2.03 0 3.94.79 5.38 2.23a7.55 7.55 0 0 1 2.23 5.38 7.62 7.62 0 0 1-7.61 7.65Zm4.17-5.7c-.23-.11-1.34-.66-1.55-.73-.21-.08-.36-.11-.51.11-.15.23-.58.73-.71.88-.13.15-.26.17-.49.06-.23-.11-.96-.35-1.83-1.12-.68-.6-1.13-1.35-1.27-1.58-.13-.23-.01-.35.1-.46.1-.1.23-.26.35-.39.11-.13.15-.23.23-.38.08-.15.04-.29-.02-.4-.06-.11-.51-1.23-.7-1.68-.18-.44-.37-.38-.51-.39-.13-.01-.28-.01-.43-.01-.15 0-.4.06-.6.29-.21.23-.79.77-.79 1.87 0 1.1.81 2.17.92 2.32.11.15 1.59 2.43 3.86 3.41.54.23.96.37 1.29.48.54.17 1.03.15 1.42.09.43-.06 1.34-.55 1.53-1.08.19-.53.19-.98.13-1.08-.06-.1-.21-.15-.44-.26Z"/></svg>
+          Comprar por WhatsApp
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // CONFIGURACIÓN: Cambiá este número por tu número real de WhatsApp con código de país (ej: 5491100000000)
+  const PHONE_NUMBER = "5491100000000";
+
+  // Imagen por defecto que se muestra si la foto local todavía no fue subida a la carpeta
+  const FALLBACK_IMAGE = "https://placehold.co/800x600/FAF6EE/2B2420?text=Agreg%C3%A1+tu+imagen";
+
+  // =========================================================================
+  // LISTA DE PRODUCTOS DEL CATÁLOGO
+  // Para agregar un producto nuevo, simplemente copiá un bloque {} y agregalo al final.
+  //
+  // 📁 CÓMO USAR TUS PROPIAS IMÁGENES:
+  // 1. Creá una carpeta en tu proyecto (por ejemplo, llamada "imagenes" o "img").
+  // 2. Colocá ahí tus fotos (ej: "fuente-1.jpg", "taza-1.jpg").
+  // 3. En el arreglo 'images', indicá las rutas relativas: ["imagenes/fuente-1.jpg", "imagenes/fuente-2.jpg"]
+  // =========================================================================
+  const PRODUCTS = [
+    {
+      id: 1,
+      title: "Fuente Rectangular con Agarraderas",
+      category: "mesa",
+      categoryName: "Mesa y Cocina",
+      price: "$30.000",
+      description: "Fuente honda de 30 cm con esmalte azul profundo y un ramo floral pintado a mano en el fondo. Ideal para gratinados, pastas al horno o para lucir en el centro de la mesa.",
+      images: [
+        "imagenes_silvia/bandejaAzulConFlorgrande.jpeg",
+        "imagenes/fuente-rectangular-2.jpg"
+      ]
+    },
+    {
+      id: 2,
+      title: "Tazas Rayas y Corazones",
+      category: "mesa",
+      categoryName: "Mesa y Cocina",
+      price: "$15.000",
+      description: "Tazas de 300 cm3 con rayas azules y corazones pintados a mano, asa color terracota. Perfectas para el café de la mañana, se venden por unidad.",
+      images: [
+        "imagenes_silvia/tazaCelesteBlancaCorazon.jpeg",
+        "imagenes/taza-corazones-2.jpg"
+      ]
+    },
+    {
+      id: 3,
+      title: "Set de Platos Limón (3 piezas)",
+      category: "mesa",
+      categoryName: "Mesa y Cocina",
+      price: "$30.000",
+      description: "Trío de platos color crudo con ramas de limones pintadas a mano. Un juego versátil para el día a día, con ese aire mediterráneo que alegra cualquier mesa.",
+      images: [
+        "imagenes_silvia/platoConLimon.jpeg",
+        "imagenes/platos-limon-2.jpg"
+      ]
+    },
+    {
+      id: 4,
+      title: "Ensaladeras Estrella 20 cm",
+      category: "mesa",
+      categoryName: "Mesa y Cocina",
+      price: "$18.000",
+      description: "Par de ensaladeras de borde ondulado en verde azulado, con un estallido de puntos de colores pintado a mano en el interior. Se venden como set de dos.",
+      images: [
+        "imagenes_silvia/platosCelesteYBlanco.jpeg"
+      ]
+    },
+    {
+      id: 5,
+      title: "Taza Infantil Pecesitos",
+      category: "infantil",
+      categoryName: "Línea Infantil",
+      price: "$15.000",
+      description: "Taza de 300 cm3 con asa en forma de cola de ballena y un mar de pecesitos pintados a mano por dentro y por fuera, para descubrir cuando se termina la leche chocolatada.",
+      images: [
+        "imagenes_silvia/tasaMarConUnBarco.jpeg"
+      ]
+    },
+    {
+      id: 6,
+      title: "Tazas Infantiles Ositos",
+      category: "infantil",
+      categoryName: "Línea Infantil",
+      price: "$15.000",
+      description: "Tazas de 300 cm3 decoradas a mano con ositos y texturas coloridas, ideales para la merienda de los más chicos. Cada una es una pieza única, sin dos exactamente iguales.",
+      images: [
+        "imagenes_silvia/infantilOsitio.jpeg"
+     ]
+    },
+    {
+      id: 7,
+      title: "Cazuela Sopera para Locro",
+      category: "mesa",
+      categoryName: "cocina y mesa",
+      price: "$15.000",
+      description: "Cazuela grande de borde irregular pintada a mano con rayas y lunares de colores. Pensada para sopas, guisos y locros bien servidos, directa de la olla a la mesa.",
+      images: [
+        "imagenes_silvia/platoDeSopa.jpeg"
+      ]
+    },
+    {
+      id: 8,
+      title: "Mantequillera Abejita",
+      category: "mesa",
+      categoryName: "cocina y mesa",
+      price: "$20.000",
+      description: "Mantequillera con tapa acanalada, florcitas pintadas a mano y una abejita de cerámica como remate. Guarda la manteca fresca con estilo en la mesa del desayuno.",
+      images: [
+        "imagenes_silvia/mantrcaBlanca.jpeg"
+      ]
+    },
+    {
+      id: 9,
+      title: "Mantequillera manchas azules",
+      category: "macetas",
+      categoryName: "cocina y mesa",
+      price: "$20.000",
+      description: "Maceta hecha a mano con detalles calados y textura relieve. Ideal para suculentas o plantas de interior, aportando un toque cálido y artesanal a cualquier rincón.",
+      images: [
+        "imagenes_silvia/manteca.jpeg"
+      ]
+    },
+     {
+      id: 10,
+      title: "Bandeja Ovalada de Cerámica + apolla cucharas",
+      category: "macetas",
+      categoryName: "cocina y mesa",
+      price: "$35.000",
+      description: "Bandeja ovalada de cerámica esmaltada + apolla cucharas, modelada y pintada a mano con diseño de limones de estilo mediterráneo y asas integradas. Ideal para servir picadas, desayunos o usar como centro de mesa decorativo",
+      images: [
+        "imagenes_silvia/bandejaAzulConLimones.jpeg"
+      ]
+    },
+        {
+      id: 11,
+      title: "Bandeja Rosa con Uvas",
+      category: "macetas",
+      categoryName: "cocina y mesa",
+      price: "$20.000",
+      description: "Fuente ovalada artesanal con borde ondulado y motivo central de uvas pintado a mano en tonos rosa y violeta. Perfecta para servir masas, entradas o utilizar de centro de mesa..",
+      images: [
+        "imagenes_silvia/bandejaRosa.jpeg"
+      ]
+    },
+    {
+      id: 12,
+      title: "Set Aceiteras y Especieros Botánicos",
+      category: "macetas",
+      categoryName: "cocina y mesa",
+      price: "$25.000",
+      description: "Juego de 4 piezas artesanales con motivos florales y detalles verdes pintados a mano. Aporta calidez y estilo artesanal a la mesa diaria o la cocina.Incluye: 2 botellas vertedoras con asa + 2 especieros/saleros.",
+      images: [
+        "imagenes_silvia/jaras.jpeg"
+      ]
+    },
+    {
+      id: 13,
+      title: "Maceta Casita con Plato",
+      category: "macetas",
+      categoryName: "Macetas y Jardín",
+      price: "$15.000",
+      description: "Maceta modelada en relieve con forma de casa de campo rústica y plato base rectangular con detalles florales. Ideal para suculentas y cactus.",
+      images: [
+        "imagenes_silvia/masetaCasaCasa.jpeg"
+      ]
+    },
+     {
+      id: 14,
+      title: "Maceta Cilíndrica Paisaje con Plato",
+      category: "macetas",
+      categoryName: "Macetas y Jardín",
+      price: "$15.000",
+      description: "Cuenco maceta de diseño cilíndrico ilustrado a mano con paisaje rural sobre fondo cielo y plato base esmaltado en verde. Perfecta para arreglos de suculentas",
+      images: [
+        "imagenes_silvia/masetaCasita.jpeg"
+      ]
+    },
+     {
+      id: 15,
+      title: "Maceta Patchwork Multicolor",
+      category: "macetas",
+      categoryName: "Macetas y Jardín",
+      price: "$15.000",
+      description: "Maceta artesanal con diseño cuadrillé multicolor pintado a mano, acompañada de plato base a tono y mini accesorio decorativo",
+      images: [
+        "imagenes_silvia/masetaColorincheConflores.jpeg"
+      ]
+    },
+     {
+      id: 16,
+      title: "Maceta Llama",
+      category: "macetas",
+      categoryName: "Macetas y Jardín",
+      price: "$12.000",
+      description: "Maceta con figura de llama modelada a mano, patas elevadas y manta tradicional andina pintada con gran detalle. Ideal para plantas pequeñas y suculentas.",
+      images: [
+        "imagenes_silvia/masetaLlama.jpeg"
+      ]
+    },
+     {
+      id: 17,
+      title: "Maceta Maceta Cuadrada Noche Estrellada",
+      category: "macetas",
+      categoryName: "Macetas y Jardín",
+      price: "$18.000",
+      description: "Maceta cónica/cuadrada ilustrada a mano con paisaje nocturno, luna, estrellas y atardecer en degradé. Incluye plato base al tono.",
+      images: [
+        "imagenes_silvia/masetaLunaYEstrellas.jpeg"
+      ]
+    },
+    {
+      id: 18,
+      title: "fuente prqueña Aldea Circula",
+      category: "macetas",
+      categoryName: "cocina y mesa",
+      price: "$15.000",
+      description: "Fuente pequeña 18cm de diametro artesanal con borde amarillo y diseño circular de casitas coloridas pintadas a mano alrededor del sol. Ideal para ensaladas, pastas o centro de mesa.",
+      images: [
+        "imagenes_silvia/platoCasas.jpeg"
+      ]
+    },
+    {
+      id: 19,
+      title: "Bandeja con Forma de Manzana ",
+      category: "macetas",
+      categoryName: "cocina y mesa",
+      price: "$15.000",
+      description: "Fuente pequeña 17cm de diametro modelado con silueta de manzana, tallo y hoja en relieve con borde rosado. Ideal para frutas, aperitivos, postres o como vaciabolsillos.",
+      images: [
+        "imagenes_silvia/platoManzana.jpeg"
+      ] 
+    },
+    {
+      id: 20,
+      title: "Set de Platos de Cerámica «Lavanda y Flores Silvestres»",
+      category: "macetas",
+      categoryName: "cocina y mesa",
+      price: "$22.000",
+      description: "Juego de platos playos artesanales en tono lila/morado con ilustraciones botánicas pintadas a mano y borde avejentado. Ideales para emplatados gourmet o vajilla principal",
+      images: [
+        "imagenes_silvia/platoMorado.jpeg"
+      ]
+    },
+    {
+      id: 21,
+      title: "Set de Té Azul y Blanco",
+      category: "macetas",
+      categoryName: "cocina y mesa",
+      price: "$50.000",
+      description: "Juego completo para té o café con tetera, azucarera con cuchara y dos pocillos con diseño floral nórdico/retro pintado a mano.Consultar por productos separados",
+      images: [
+        "imagenes_silvia/setAzulConFloes.jpeg"
+      ]
+    },
+    {
+      id: 22,
+      title: "Set Pocillos Café con Azucarera",
+      category: "macetas",
+      categoryName: "cocina y mesa",
+      price: "$22.000",
+      description: "Juego de 4 tazas para espresso con sus respectivos platos y azucarera a juego, decorados a mano con rayas azules y flores amarillas.",
+      images: [
+        "imagenes_silvia/setdeTasasAZULyBlanco.jpeg"
+      ]
+    },
+     {
+      id: 23,
+      title: "Mug Marinero / Paisaje Costero",
+      category: "macetas",
+      categoryName: "cocina y mesa",
+      price: "$15.000",
+      description: "Jarro mug amplio de cerámica modelada a mano, ilustrado con velero, mar azul y gaviotas, con asa y borde contrastados en verde olivo.",
+      images: [
+        "imagenes_silvia/tasaMarina.jpeg"
+      ]
+    },
+     {
+      id: 24,
+      title: "Set de Tazas con Diseños Geométricos Azules",
+      category: "macetas",
+      categoryName: "cocina y mesa",
+      price: "$22.000",
+      description: "Colección de 4 tazas de café con plato, cada una con un diseño gráfico artesanal diferente en azul cobalto (gotas/hojas, líneas, cuadrillé y tramas)",
+      images: [
+        "imagenes_silvia/tasasyanosecomoponerleconojascreo.jpeg"
+      ]
+    },
+     {
+      id: 25,
+      title: "Mug Flores Naranjas y Cuadrillé",
+      category: "macetas",
+      categoryName: "cocina y mesa",
+      price: "$15.000",
+      description: "Mug artesanal abombado con cuello en damero azul/verde esmeralda y base decorada con flores cálidas pintadas a mano.",
+      images: [
+        "imagenes_silvia/tazaNaranja.jpeg"
+      ]
+    },
+    {
+      id: 26,
+      title: "Set de Café Artesanal: Taza Noche de Montaña + Azucarera Casita",
+      category: "macetas",
+      categoryName: "cocina y mesa",
+      price: "$30.000",
+      description: "Dúo artesanal de cerámica hecho y pintado a mano. Incluye taza con diseño de montañas bajo cielo estrellado y azucarera floral con tapa en forma de casita y cucharita integrada. Un set único, cálido y lleno de detalles para disfrutar de tus cafés y meriendas especiales.",
+      images: [
+        "imagenes_silvia/azucareraCasa.jpeg"
+      ]
+    },
+  ];
+
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const grid = document.getElementById('grid');
+    const footerWaBtn = document.getElementById('footerWaBtn');
+
+    // Configurar link del footer
+    footerWaBtn.href = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent('Hola! Tengo una consulta sobre el catálogo de Barro & Alma')}`;
+
+    // Función para renderizar los productos en el HTML
+    function renderProducts(filterCategory = 'all') {
+      grid.innerHTML = '';
+
+      const filteredProducts = filterCategory === 'all' 
+        ? PRODUCTS 
+        : PRODUCTS.filter(p => p.category === filterCategory);
+
+      if (filteredProducts.length === 0) {
+        grid.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--ink-soft); padding:40px 0;">No hay productos disponibles en esta categoría actualmente.</p>`;
+        return;
+      }
+
+      filteredProducts.forEach((product, index) => {
+        const waMsg = `Hola! Vi el catálogo y me interesa consultar por: ${product.title}`;
+        const waUrl = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(waMsg)}`;
+        const mainImg = product.images[0] || FALLBACK_IMAGE;
+
+        const cardHTML = `
+          <article class="card" data-id="${product.id}" style="--stagger:${(index % 6) + 1}">
+            <div class="card-photo-wrap">
+              <button class="btn-plus" aria-label="Ver detalles de ${product.title}" title="Ver más detalles">
+                <svg viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg>
+              </button>
+              <img class="card-photo" src="${mainImg}" alt="${product.title}" loading="lazy" onerror="this.onerror=null; this.src='${FALLBACK_IMAGE}';">
+              <svg class="rim" viewBox="0 0 300 20" preserveAspectRatio="none"><path d="M0,10 Q12.5,0 25,10 T50,10 T75,10 T100,10 T125,10 T150,10 T175,10 T200,10 T225,10 T250,10 T275,10 T300,10 V20 H0 Z"/></svg>
+            </div>
+            <div class="card-body">
+              <p class="card-eyebrow">${product.categoryName}</p>
+              <h3 class="card-name">${product.title}</h3>
+              <p class="card-desc">${product.description}</p>
+              <div class="card-footer">
+                <span class="card-price">${product.price}</span>
+                <div class="btn-group-card">
+                  <button class="btn-more" aria-label="Ver detalles de ${product.title}">Ver más</button>
+                  <a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener">
+                    <svg viewBox="0 0 24 24" class="wa-icon" aria-hidden="true"><path d="M17.6 6.3A8.9 8.9 0 0 0 12.05 3.9 8.98 8.98 0 0 0 3.1 12.9c0 1.58.41 3.12 1.2 4.48L3 21.1l3.83-1.27a8.94 8.94 0 0 0 5.22 1.65h0a8.98 8.98 0 0 0 8.95-9c0-2.4-.94-4.66-2.4-6.18ZM12.05 19.9a7.6 7.6 0 0 1-3.9-1.07l-.28-.17-2.32.77.76-2.26-.18-.29a7.6 7.6 0 0 1-1.17-4.02 7.62 7.62 0 0 1 7.6-7.62c2.03 0 3.94.79 5.38 2.23a7.55 7.55 0 0 1 2.23 5.38 7.62 7.62 0 0 1-7.61 7.65Zm4.17-5.7c-.23-.11-1.34-.66-1.55-.73-.21-.08-.36-.11-.51.11-.15.23-.58.73-.71.88-.13.15-.26.17-.49.06-.23-.11-.96-.35-1.83-1.12-.68-.6-1.13-1.35-1.27-1.58-.13-.23-.01-.35.1-.46.1-.1.23-.26.35-.39.11-.13.15-.23.23-.38.08-.15.04-.29-.02-.4-.06-.11-.51-1.23-.7-1.68-.18-.44-.37-.38-.51-.39-.13-.01-.28-.01-.43-.01-.15 0-.4.06-.6.29-.21.23-.79.77-.79 1.87 0 1.1.81 2.17.92 2.32.11.15 1.59 2.43 3.86 3.41.54.23.96.37 1.29.48.54.17 1.03.15 1.42.09.43-.06 1.34-.55 1.53-1.08.19-.53.19-.98.13-1.08-.06-.1-.21-.15-.44-.26Z"/></svg>
+                    Comprar
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
+        `;
+        grid.insertAdjacentHTML('beforeend', cardHTML);
+      });
+
+      // Asignar eventos de clic a los botones "Ver más" y "+" de las tarjetas recien creadas
+      attachModalEvents();
+    }
+
+    const filterButtons = document.querySelectorAll('#filters .chip');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        const filter = btn.getAttribute('data-filter');
+        renderProducts(filter);
+      });
+    });
+
+    const modal = document.getElementById('productModal');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const modalSlides = document.getElementById('modalSlides');
+    const carouselNav = document.getElementById('carouselNav');
+    const carouselDots = document.getElementById('carouselDots');
+    const prevBtn = document.getElementById('prevSlide');
+    const nextBtn = document.getElementById('nextSlide');
+
+    const modalCategory = document.getElementById('modalCategory');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalPrice = document.getElementById('modalPrice');
+    const modalWaBtn = document.getElementById('modalWaBtn');
+
+    let currentImages = [];
+    let currentIndex = 0;
+
+    function attachModalEvents() {
+      document.querySelectorAll('.card').forEach(card => {
+        const id = parseInt(card.getAttribute('data-id'), 10);
+        const product = PRODUCTS.find(p => p.id === id);
+        if (!product) return;
+
+        const detailBtns = card.querySelectorAll('.btn-plus, .btn-more');
+        detailBtns.forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            openModal(product);
+          });
+        });
+      });
+    }
+
+    function openModal(product) {
+      currentImages = product.images.length > 0 ? product.images : [FALLBACK_IMAGE];
+
+      modalCategory.textContent = product.categoryName;
+      modalTitle.textContent = product.title;
+      modalDesc.textContent = product.description;
+      modalPrice.textContent = product.price;
+
+      const msg = `Hola! Vi el catálogo y me interesa consultar por: ${product.title}`;
+      modalWaBtn.href = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+      renderCarousel();
+
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      document.body.style.overflow = '';
+    }
+
+    modalCloseBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal.classList.contains('open')) {
+        closeModal();
+      }
+    });
+
+    function renderCarousel() {
+      currentIndex = 0;
+      modalSlides.innerHTML = '';
+      carouselDots.innerHTML = '';
+
+      if (currentImages.length > 1) {
+        carouselNav.style.display = 'flex';
+      } else {
+        carouselNav.style.display = 'none';
+      }
+
+      currentImages.forEach((src, idx) => {
+        const img = document.createElement('img');
+        img.src = src;
+        img.className = `carousel-slide ${idx === 0 ? 'active' : ''}`;
+        img.alt = `Vista ${idx + 1}`;
+        img.onerror = function() {
+          this.onerror = null;
+          this.src = FALLBACK_IMAGE;
+        };
+        modalSlides.appendChild(img);
+
+        if (currentImages.length > 1) {
+          const dot = document.createElement('div');
+          dot.className = `carousel-dot ${idx === 0 ? 'active' : ''}`;
+          dot.addEventListener('click', () => goToSlide(idx));
+          carouselDots.appendChild(dot);
+        }
+      });
+    }
+
+    function goToSlide(index) {
+      const slides = modalSlides.querySelectorAll('.carousel-slide');
+      const dots = carouselDots.querySelectorAll('.carousel-dot');
+
+      slides[currentIndex].classList.remove('active');
+      if (dots[currentIndex]) dots[currentIndex].classList.remove('active');
+
+      currentIndex = (index + currentImages.length) % currentImages.length;
+
+      slides[currentIndex].classList.add('active');
+      if (dots[currentIndex]) dots[currentIndex].classList.add('active');
+    }
+
+    prevBtn.addEventListener('click', () => goToSlide(currentIndex - 1));
+    nextBtn.addEventListener('click', () => goToSlide(currentIndex + 1));
+
+    // Renderizado inicial de todos los productos
+    renderProducts('all');
+  });
+</script>
+
+</body>
+</html>
